@@ -11,7 +11,7 @@ jobs:
         with: { distribution: temurin, java-version: 21 }
       - run: |
           mkdir -p www
-          cp *.html www/index.html cp "$(ls *v20*.html | head -1)" www/index.html
+          cp "$(ls -S *.html | head -1)" www/index.html
           curl -fL https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js -o www/three.min.js
           sed -i 's#https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js#three.min.js#' www/index.html
           echo '{"appId":"com.panji.oleng","appName":"Panji Oleng","webDir":"www"}' > capacitor.config.json
